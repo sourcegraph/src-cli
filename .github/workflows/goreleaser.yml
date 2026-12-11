@@ -248,6 +248,8 @@ jobs:
   npm:
     runs-on: ubuntu-latest
     needs: goreleaser
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -263,5 +265,3 @@ jobs:
         working-directory: npm-distribution
       - run: npm publish --access public
         working-directory: npm-distribution
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
