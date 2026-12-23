@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/url"
 	"path/filepath"
+	"strings"
 
 	"github.com/tliron/glsp"
 	protocol "github.com/tliron/glsp/protocol_3_16"
@@ -26,7 +27,8 @@ type Server struct {
 }
 
 func NewServer(apiClient api.Client) (*Server, error) {
-	repoName, err := codeintel.InferRepo()
+	fullRepoName, err := codeintel.InferRepo()
+	repoName := strings.SplitN(fullRepoName, "/", 2)[1]
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to infer repository name")
 	}
